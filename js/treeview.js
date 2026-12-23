@@ -177,9 +177,10 @@
         for (let s = 0; s < 5; s++) {
           const an = TAU * (0.75 + 0.2 * s), rr = W.R * 0.58 * z, x = cx + Math.cos(an) * rr, y = cy + Math.sin(an) * rr;
           ctx.globalAlpha = la * 0.95; ctx.fillStyle = DT.TREES[s].color; ctx.font = '800 15px Unbounded, Nunito, sans-serif';
-          ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(5,7,26,0.8)'; ctx.strokeText(DT.TREES[s].name, x, y); ctx.fillText(DT.TREES[s].name, x, y);
+          ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(5,7,26,0.8)'; const name = DT.tr ? DT.tr(DT.TREES[s].name) : DT.TREES[s].name; ctx.strokeText(name, x, y); ctx.fillText(name, x, y);
           ctx.font = '700 12px Nunito, sans-serif'; ctx.fillStyle = '#dfe5ff';
-          const t = DT.fmtInt(game.S.bySector[s]) + ' из ' + DT.fmtInt(DT.N / 5);
+          const raw = DT.fmtInt(game.S.bySector[s]) + ' из ' + DT.fmtInt(DT.N / 5);
+          const t = DT.tr ? DT.tr(raw) : raw;
           ctx.strokeText(t, x, y + 18); ctx.fillText(t, x, y + 18);
         }
         ctx.restore();

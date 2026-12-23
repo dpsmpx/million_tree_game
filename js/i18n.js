@@ -28,6 +28,11 @@
 Покупать можно узел, который соседствует с уже купленным.|You can buy a node next to one you own.
 Название узла|Node name
 Нажимай на рудник, чтобы добыть золото|Tap the mine to dig gold
+Человечки, ноша и быстрый шаг|Workers, carry and faster walking
+Золото и скидки на узлы|Gold and node discounts
+Сила удара, удача и ноша|Tap power, luck and carry
+Скидки, автопокупка и привалы|Discounts, auto-buy and rest breaks
+Золото, удача, помощники и автопокупка|Gold, luck, helpers and auto-buy
 Артель|Crew
 Торговля|Trade
 Кузница|Forge

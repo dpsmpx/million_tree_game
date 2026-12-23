@@ -304,8 +304,9 @@
         const k = p.age / p.life;
         ctx.globalAlpha = k < 0.7 ? 1 : 1 - (k - 0.7) / 0.3;
         ctx.font = '800 ' + p.size + 'px Unbounded, Nunito, system-ui, sans-serif'; ctx.textAlign = 'center';
-        ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(20,12,40,0.7)'; ctx.strokeText(p.text, p.x, p.y - k * 30 * u);
-        ctx.fillStyle = p.color; ctx.fillText(p.text, p.x, p.y - k * 30 * u);
+        const text = DT.tr ? DT.tr(p.text) : p.text;
+        ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(20,12,40,0.7)'; ctx.strokeText(text, p.x, p.y - k * 30 * u);
+        ctx.fillStyle = p.color; ctx.fillText(text, p.x, p.y - k * 30 * u);
       }
       ctx.globalAlpha = 1;
       // мягкая виньетка
