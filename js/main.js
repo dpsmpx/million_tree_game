@@ -36,15 +36,8 @@
     if (!game) return false;
     let ok = false;
     try { ok = store.set(game.serialize()); } catch (e) { ok = false; }
-    if (!ok && !warnedStore && ui) { warnedStore = true; ui.toast('Браузер не даёт сохранять игру. Копируй сохранение через меню.', 5000); }
+    if (!ok && !warnedStore && ui) { warnedStore = true; ui.toast('Браузер не даёт сохранять игру. Прогресс может быть потерян после закрытия игры.', 5000); }
     return ok;
-  }
-  function importSave(str) {
-    if (!str) return { ok: false, error: 'Поле пустое: вставь текст сохранения' };
-    const r = game.load(str);
-    if (!r.ok) return r;
-    tree.rebuildTexture(); initCamera(); ui.afterLoad(); saveNow();
-    return { ok: true };
   }
   function resetAll() {
     game.reset(); store.del();
@@ -126,7 +119,7 @@
       tree.rebuildTexture();
       game.onBuy = i => tree.onBought(i);
 
-      ui = DT.createUI({ game, tree, exportSave: () => game.serialize(), importSave, resetAll, onProgress: () => { needTree = true; } });
+      ui = DT.createUI({ game, tree, resetAll, onProgress: () => { needTree = true; } });
       const sel = tree.onSelect; tree.onSelect = i => { sel(i); needTree = true; };
       ui.afterLoad();
       observe($('villageWrap'), (w, h, r) => scene.resize(w, h, r));

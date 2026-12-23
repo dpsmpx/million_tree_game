@@ -10,7 +10,7 @@
   const MILESTONES = [1, 10, 25, 100, 250, 1000, 5000, 10000, 50000, 100000, 500000, 1000000];
   const nodesWord = n => plural(n, 'узел', 'узла', 'узлов');
 
-  // deps: { game, tree, importSave(str) -> {ok, error}, resetAll() }
+  // deps: { game, tree, resetAll() }
   function createUI(deps) {
     const { game, tree } = deps, S = game.S, d = game.d, W = game.W;
     const el = {};
@@ -194,8 +194,6 @@
         '<dt>В игре</dt><dd>' + fmtTime(S.play) + '</dd></dl>' +
         '<div class="stack">' +
         '<button class="btn ghost" data-act="about">Как играть</button>' +
-        '<button class="btn ghost" data-act="export">Скопировать сохранение</button>' +
-        '<button class="btn ghost" data-act="import">Загрузить сохранение</button>' +
         '<button class="btn ghost danger" data-act="reset">Начать заново</button>' +
         '<button class="btn primary" data-act="close" data-focus>Закрыть</button></div>',
       root => root.addEventListener('click', e => {
@@ -203,8 +201,6 @@
         const act = a.dataset.act;
         if (act === 'close') closeModal();
         else if (act === 'about') openAbout();
-        else if (act === 'export') openExport();
-        else if (act === 'import') openImport();
         else if (act === 'reset') openReset();
       }));
     }
@@ -216,39 +212,6 @@
         '<p>Золото копится и без тебя: до ' + fmtTime(d.offlineH * 3600) + ' (запас растёт от узлов).</p>' +
         '<div class="stack"><button class="btn primary" data-act="back" data-focus>Понятно</button></div>',
       root => root.addEventListener('click', e => { if (e.target.closest('[data-act="back"]')) openMenu(); }));
-    }
-    function openExport() {
-      const text = deps.exportSave();
-      openModal('<h2>Сохранение</h2><p>Скопируй этот текст и сохрани у себя. Его можно загрузить на другом устройстве.</p>' +
-        '<textarea readonly aria-label="Текст сохранения"></textarea><p class="msg" role="status"></p>' +
-        '<div class="row"><button class="btn ghost" data-act="back">Назад</button><button class="btn primary" data-act="copy" data-focus>Скопировать</button></div>',
-      root => {
-        const ta = root.querySelector('textarea'), msg = root.querySelector('.msg');
-        ta.value = text;
-        root.addEventListener('click', async e => {
-          const a = e.target.closest('[data-act]'); if (!a) return;
-          if (a.dataset.act === 'back') { openMenu(); return; }
-          let ok = false;
-          try { await global.navigator.clipboard.writeText(text); ok = true; } catch (x) { ok = false; }
-          if (ok) { msg.className = 'msg ok'; msg.textContent = 'Скопировано'; }
-          else { msg.className = 'msg err'; msg.textContent = 'Не вышло скопировать само. Текст выделен, скопируй вручную.'; ta.focus(); ta.select(); }
-        });
-      });
-    }
-    function openImport() {
-      openModal('<h2>Загрузить сохранение</h2><p>Вставь сюда текст сохранения. Текущий прогресс будет заменён.</p>' +
-        '<textarea aria-label="Вставьте сохранение" placeholder="Вставь сохранение сюда"></textarea><p class="msg" role="status"></p>' +
-        '<div class="row"><button class="btn ghost" data-act="back">Назад</button><button class="btn primary" data-act="load">Загрузить</button></div>',
-      root => {
-        const ta = root.querySelector('textarea'), msg = root.querySelector('.msg');
-        root.addEventListener('click', e => {
-          const a = e.target.closest('[data-act]'); if (!a) return;
-          if (a.dataset.act === 'back') { openMenu(); return; }
-          const r = deps.importSave(ta.value.trim());
-          if (r.ok) { closeModal(); toast('Сохранение загружено'); } else { msg.className = 'msg err'; msg.textContent = r.error || 'Не получилось загрузить'; }
-        });
-        ta.focus();
-      });
     }
     function openReset() {
       openModal('<h2>Начать заново?</h2><p>Весь прогресс будет стёрт: золото, узлы и накопленное. Вернуть его нельзя.</p>' +

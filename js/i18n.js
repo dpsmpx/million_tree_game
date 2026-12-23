@@ -6,7 +6,6 @@
   const D = `Выращиваем древо на миллион узлов…|Growing a tree of a million nodes…
 Древо миллиона|Tree of a Million
 в секунду|per second
-Меню и сохранение|Menu and save
 Деревня|Village
 Древо талантов|Talent tree
 Древо|Tree
@@ -105,8 +104,6 @@
 В игре|Play time
 Всего добыто|Total mined
 Нажатий|Taps
-Скопировать сохранение|Copy save
-Загрузить сохранение|Load save
 Начать заново?|Start over?
 Начать заново|Start over
 Нажми ещё раз|Tap again
@@ -117,17 +114,9 @@
 вместе миллион. Кнопка-цель сама находит лучшую покупку.|a million in total. The target button finds the best purchase.
 (запас растёт от узлов).|(grows with nodes).
 Понятно|Got it
-Сохранение загружено|Save loaded
 Сохранение повреждено|Save is damaged
 Сохранение|Save
-Скопируй этот текст и сохрани у себя. Его можно загрузить на другом устройстве.|Copy and keep this text to load it on another device.
-Текст сохранения|Save text
-Вставь сюда текст сохранения. Текущий прогресс будет заменён.|Paste a save here. Current progress will be replaced.
-Вставьте сохранение|Paste save
-Вставь сохранение сюда|Paste your save here
 Назад|Back
-Скопировать|Copy
-Скопировано|Copied
 Загрузить|Load
 Отмена|Cancel
 Стереть всё|Erase all
@@ -145,13 +134,11 @@
 Древо полностью твоё.|The tree is yours.
 Ура|Hooray
 Новая игра. Удачи!|New game. Good luck!
-Браузер не даёт сохранять игру. Копируй сохранение через меню.|The browser blocks saving. Copy your save from the menu.
+Браузер не даёт сохранять игру. Прогресс может быть потерян после закрытия игры.|The browser blocks saving. Progress may be lost after closing the game.
 Зажигаем огни…|Lighting up…
 Читаем сохранение…|Reading save…
 Это не похоже на сохранение|This is not a save
 Неизвестный формат сохранения|Unknown save format
-Поле пустое: вставь текст сохранения|Empty: paste a save
-Не получилось загрузить|Loading failed
 Изба|Hut
 Ферма|Farm
 Пекарня|Bakery
